@@ -137,6 +137,31 @@ body.works #works{transform:none;visibility:visible;transition:transform .85s cu
  #ct.on #ctm{animation-delay:.15s}#ct.on .ctb{animation-delay:.3s}
 }
 @media(prefers-reduced-motion:reduce){#lbi>*{opacity:1;transform:none}.brut{transform:none}.wi{transform:none}}
+
+/* brief */
+#bf{position:fixed;inset:0;z-index:42;background:#fff;overflow-y:auto;visibility:hidden;opacity:0;transition:opacity .35s,visibility 0s .35s}
+#bf.on{opacity:1;visibility:visible;transition:opacity .35s}
+#bfx{position:fixed;top:20px;right:24px;z-index:43}
+.bfin{max-width:980px;margin:0 auto;padding:110px 24px 110px}
+#bf h2{all:unset;display:block;font:900 clamp(38px,7vw,110px)/.9 "Archivo X","Arial Black",sans-serif;font-stretch:125%;letter-spacing:-.04em;text-transform:uppercase;margin-bottom:22px}
+#bf .lead{font:400 17px/1.5 "Mont X",sans-serif;max-width:620px;margin:0 0 46px}
+#bf h3{all:unset;display:block;font:800 12px/1 "Mont X",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#13BFC7;margin:44px 0 18px}
+.bfg{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px}.bfg .w{grid-column:1/-1}
+#bf label.f{display:block;font:600 13px/1.3 "Mont X",sans-serif}
+#bf label.f small{font-weight:400;opacity:.6}
+#bf input[type=text],#bf input[type=email],#bf input[type=date],#bf textarea{width:100%;box-sizing:border-box;margin-top:7px;border:0;background:#f3f3f3;border-radius:14px;padding:14px 16px;font:400 16px/1.4 "Mont X",sans-serif;color:inherit;outline:0;transition:box-shadow .2s,background .2s}
+#bf textarea{min-height:112px;resize:vertical}
+#bf input:focus,#bf textarea:focus{background:#fff;box-shadow:0 0 0 2px #13BFC7}
+#bf .bad input,#bf .bad textarea{box-shadow:0 0 0 2px #e5484d}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{cursor:pointer}.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;background:rgba(20,17,13,.09);border-radius:999px;padding:10px 16px;font:700 13px "Mont X",sans-serif;transition:background .25s,color .25s,transform .3s}
+.chips label:hover span{transform:translateY(-2px)}
+.chips input:checked+span{background:var(--ink);color:#fff}.chips input:focus-visible+span{box-shadow:0 0 0 2px #13BFC7}
+.bfa{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}.bfa .mode{font-size:14px;padding:13px 22px}.bfa .main{background:#13BFC7;color:#06282b}
+#bfmsg{min-height:22px;margin:16px 0 0;font:600 14px/1.4 "Mont X",sans-serif}#bfmsg.err{color:#c4262b}
+.bfnote{font:400 13px/1.5 "Mont X",sans-serif;opacity:.6;max-width:560px;margin-top:6px}
+@media(max-width:700px){.bfg{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){#bf.on .bfin>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) backwards}#bf.on .bfin>*:nth-child(2){animation-delay:.1s}#bf.on .bfin>*:nth-child(3){animation-delay:.2s}}
 </style></head><body>
 <div class="hbg"></div><header><nav>
 <a class="on" id="nHome" href="#"><span class="roll"><span data-t="Inicio">Inicio</span></span></a>
@@ -150,7 +175,8 @@ body.works #works{transform:none;visibility:visible;transition:transform .85s cu
 <footer><button class="mode" id="p">Tinta: se recupera</button> <button class="mode" id="r">Restaurar</button> <button class="mode" id="c">Color: sí</button> <button class="mode" id="h">Holograma: sí</button><span>© Serig 2026</span></footer>
 <section id="works" aria-label="Trabajos"><h1>Traba<i class="gl" data-t="j">j</i>os</h1><div class="wf" id="wf"></div><div id="wgrid"></div></section>
 <div id="lb"><button class="mode" id="lbx">Cerrar ✕</button><div class="lbin"><h2 id="lbt"></h2><p id="lbm"></p><p id="lbd"></p><p id="lbr"></p><div id="lbi"></div></div></div>
-<div id="ct"><button class="mode" id="ctx">Cerrar ✕</button><div class="ctin"><p class="ctk">Trabajemos juntos</p><a id="ctm" href="mailto:serig.di@gmail.com">serig.di@gmail.com</a><div class="ctb"><a class="mode" href="mailto:serig.di@gmail.com">Escribir un correo</a><button class="mode" id="ctc">Copiar correo</button></div></div></div>
+<div id="ct"><button class="mode" id="ctx">Cerrar ✕</button><div class="ctin"><p class="ctk">Trabajemos juntos</p><a id="ctm" href="mailto:serig.di@gmail.com">serig.di@gmail.com</a><div class="ctb"><button class="mode" id="ctbf" style="background:#13BFC7;color:#06282b">Completar brief del proyecto</button><a class="mode" href="mailto:serig.di@gmail.com">Escribir un correo</a><button class="mode" id="ctc">Copiar correo</button></div></div></div>
+<div id="bf"><button class="mode" id="bfx">Cerrar ✕</button><div class="bfin"><h2>Brief del proyecto</h2><p class="lead">Cuéntame lo que necesitas. Mientras más claro esté, mejor podré diseñarlo. Lo que no sepas, déjalo en blanco y lo conversamos.</p><form id="bff" novalidate><h3>Sobre ti</h3><div class="bfg"><label class="f" data-req="1">Nombre *<input type="text" id="b_nombre" autocomplete="off"></label><label class="f" data-req="0">Empresa o marca<input type="text" id="b_empresa" autocomplete="off"></label><label class="f" data-req="1">Correo *<input type="email" id="b_correo" autocomplete="off"></label><label class="f" data-req="0">WhatsApp o teléfono <small>(opcional)</small><input type="text" id="b_tel" autocomplete="off"></label><label class="f w" data-req="0">Sitio web o redes sociales<input type="text" id="b_web" autocomplete="off"></label></div><h3>El proyecto</h3><div class="bfg"><div class="w"><div class="f" style="margin-bottom:10px;font:600 13px 'Mont X',sans-serif">¿Qué necesitas?</div><div class="chips w" data-k="servicios"><label><input type="checkbox" value="Logotipo e identidad"><span>Logotipo e identidad</span></label><label><input type="checkbox" value="Packaging"><span>Packaging</span></label><label><input type="checkbox" value="Gráficas para redes sociales"><span>Gráficas para redes sociales</span></label><label><input type="checkbox" value="Afiches"><span>Afiches</span></label><label><input type="checkbox" value="Interfaz UX/UI"><span>Interfaz UX/UI</span></label><label><input type="checkbox" value="Video o animación"><span>Video o animación</span></label><label><input type="checkbox" value="Otro"><span>Otro</span></label></div></div><label class="f w" data-req="1">Cuéntame el proyecto *<textarea id="b_desc"></textarea></label><label class="f w" data-req="0">¿Qué quieres lograr con esto?<textarea id="b_obj"></textarea></label><label class="f w" data-req="0">¿A quién va dirigido?<input type="text" id="b_pub" autocomplete="off"></label></div><h3>Estilo</h3><div class="bfg"><label class="f w" data-req="0">Referencias <small>(links, marcas o piezas que te gusten)</small><textarea id="b_ref"></textarea></label><label class="f" data-req="0">Tres palabras que describan el estilo<input type="text" id="b_pal" autocomplete="off"></label><label class="f" data-req="0">Colores a usar o evitar<input type="text" id="b_col" autocomplete="off"></label><label class="f w" data-req="0">Lo que no te gusta o no quieres<input type="text" id="b_no" autocomplete="off"></label></div><h3>Detalles</h3><div class="bfg"><div class="w"><div class="f" style="margin-bottom:10px;font:600 13px 'Mont X',sans-serif">¿Qué materiales ya tienes?</div><div class="chips w" data-k="materiales"><label><input type="checkbox" value="Logo"><span>Logo</span></label><label><input type="checkbox" value="Manual de marca"><span>Manual de marca</span></label><label><input type="checkbox" value="Textos"><span>Textos</span></label><label><input type="checkbox" value="Fotos"><span>Fotos</span></label><label><input type="checkbox" value="Nada aún"><span>Nada aún</span></label></div></div><label class="f" data-req="0">Entregables y formatos <small>(ej. archivos para imprimir, para redes, etc.)</small><input type="text" id="b_ent" autocomplete="off"></label><label class="f" data-req="0">Fecha deseada de entrega<input type="date" id="b_fecha" autocomplete="off"></label><label class="f w" data-req="0">Presupuesto estimado <small>(opcional)</small><input type="text" id="b_pres" autocomplete="off"></label></div><div class="bfa"><button type="button" class="mode main" id="bfsend">Enviar por correo</button><button type="button" class="mode" id="bfcopy">Copiar brief</button><button type="button" class="mode" id="bfdl">Descargar .txt</button></div><p id="bfmsg" role="status"></p><p class="bfnote">Al enviar se abrirá tu correo con el brief listo para mandar a Serig. Esta página no guarda lo que escribes.</p></form></div></div>
 <script>const img=document.getElementById('src'),cv=document.getElementById('cv'),ctx=cv.getContext('2d');
 let PAL=["#13BFC7","#2D4FE0","#7ED9C4","#0B7A83","#F3C32B"],colorOn=true,travel=0,PW=0,act=0,base,W=0,H=0,dpr=Math.min(devicePixelRatio||1,1.5),last=null,recover=true,drops=[],t0=performance.now();
 const tmp=document.createElement('canvas'),tc=tmp.getContext('2d'),tm2=document.createElement('canvas'),t2=tm2.getContext('2d');
@@ -385,4 +411,25 @@ function revealLb(){const els=[...document.querySelectorAll('#lbi>*')];if(!('Int
 (function(){let tx=0,ty=0,cx=0,cy=0;const br=document.querySelector('.brut');
  addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5)*-16;ty=(e.clientY/innerHeight-.5)*-10},{passive:true});
  (function f(){if(document.body.classList.contains('works')){tx=ty=0}cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;br.style.setProperty('--px',cx.toFixed(2)+'px');br.style.setProperty('--py',cy.toFixed(2)+'px');requestAnimationFrame(f)})()})();
+
+(function(){const MAIL='serig.di@gmail.com',bf=document.getElementById('bf'),msg=document.getElementById('bfmsg'),q=s=>bf.querySelector(s);
+ const V=id=>(document.getElementById(id).value||'').trim(),chk=k=>[...bf.querySelectorAll('[data-k="'+k+'"] input:checked')].map(i=>i.value).join(', ');
+ const rows=[['Nombre','b_nombre'],['Empresa o marca','b_empresa'],['Correo','b_correo'],['WhatsApp o teléfono','b_tel'],['Sitio web o redes','b_web']];
+ function text(){let t='BRIEF DE PROYECTO\n';const sec=(h,items)=>{const l=items.filter(x=>x[1]).map(x=>x[0]+': '+x[1]).join('\n');if(l)t+='\n'+h+'\n'+l+'\n'};
+  sec('SOBRE EL CLIENTE',rows.map(r=>[r[0],V(r[1])]));
+  sec('EL PROYECTO',[['Necesita',chk('servicios')],['Descripción',V('b_desc')],['Objetivo',V('b_obj')],['Público',V('b_pub')]]);
+  sec('ESTILO',[['Referencias',V('b_ref')],['Palabras clave',V('b_pal')],['Colores',V('b_col')],['No quiere',V('b_no')]]);
+  sec('DETALLES',[['Materiales disponibles',chk('materiales')],['Entregables',V('b_ent')],['Fecha deseada',V('b_fecha')],['Presupuesto',V('b_pres')]]);return t}
+ function ok(){let bad=null;bf.querySelectorAll('label.f').forEach(l=>l.classList.remove('bad'));
+  [['b_nombre'],['b_correo','mail'],['b_desc']].forEach(([id,m])=>{const el=document.getElementById(id),v=el.value.trim(),inv=!v||(m&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v));if(inv){el.closest('label').classList.add('bad');bad=bad||el}});
+  if(bad){msg.className='err';msg.textContent='Faltan datos para poder responderte: nombre, un correo válido y una breve descripción del proyecto.';bad.scrollIntoView({block:'center',behavior:'smooth'});bad.focus({preventScroll:true});return false}
+  msg.className='';msg.textContent='';return true}
+ const open=()=>{bf.classList.add('on');bf.scrollTop=0},close=()=>bf.classList.remove('on');
+ document.getElementById('ctbf').onclick=open;document.getElementById('bfx').onclick=close;
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&bf.classList.contains('on')){close();e.stopImmediatePropagation()}},true);
+ q('#bfsend').onclick=()=>{if(!ok())return;const nm=V('b_empresa')||V('b_nombre');location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Brief de proyecto · '+nm)+'&body='+encodeURIComponent(text());msg.textContent='Se abrió tu correo. Si no aparece, usa "Copiar brief" o "Descargar .txt" y envíalo a '+MAIL+'.'};
+ q('#bfcopy').onclick=async()=>{if(!ok())return;const t=text();let done=false;try{await navigator.clipboard.writeText(t);done=true}catch(_){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{done=document.execCommand('copy')}catch(_){}a.remove()}msg.textContent=done?'Brief copiado. Pégalo en un correo a '+MAIL+'.':'No pude copiarlo; usa "Descargar .txt".'};
+ q('#bfdl').onclick=()=>{if(!ok())return;const u=URL.createObjectURL(new Blob([text()],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='brief-proyecto.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);msg.textContent='Brief descargado. Envíalo a '+MAIL+'.'};
+ bf.querySelectorAll('input,textarea').forEach(i=>i.addEventListener('input',()=>{const l=i.closest('label.f');if(l)l.classList.remove('bad')}));
+})();
 </script></body></html>
